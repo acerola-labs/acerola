@@ -21,6 +21,9 @@ export default defineConfig({
 			includePaths: ['./src/lib/assets/'],
 			svgoOptions: { multipass: true, plugins: ['preset-default'] }
 		}),
+		// The opening screen draws the brand logo part by part (AcerolaSplash): a local copy of the
+		// brand's .svg in src/lib/brand, without SVGO, which would drop the groups and ids it animates.
+		svg({ includePaths: ['./src/lib/brand/'], svgoOptions: false }),
 		sveltekit({
 			compilerOptions: {
 				// Runes across the project, except in libraries. Can go away with Svelte 6.
