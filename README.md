@@ -1,5 +1,9 @@
 # Acerola
 
+<p align="center">
+  <img src="https://cdn.acerola.app/brand/banners/github-2560x1280.png" alt="Acerola: sua mídia, do seu jeito" width="85%">
+</p>
+
 O ponto de entrada de tudo que é Acerola: **[acerola.app](https://acerola.app)**.
 
 Acerola é uma família de apps para quem quer cuidar da própria biblioteca de mídia: ler, assistir e
@@ -53,7 +57,9 @@ Nada aqui é promessa: é a direção que os projetos devem seguir.
 Cada idioma fica no seu prefixo, com o seu `sitemap.xml` e o seu `llms.txt`; na raiz ficam o
 `robots.txt` e os índices `/sitemap.xml` e `/llms.txt`. Endereço sem prefixo vai para o idioma do
 cookie `acerola-locale`, e o tema segue o cookie `acerola-theme`: os dois valem para todo site em
-`acerola.app`. Fontes, ícone e mascote vêm da CDN da marca (`cdn.acerola.app`).
+`acerola.app`. Fontes, ícone, mascote, ícones de toque e a imagem de compartilhamento (o banner do
+GitHub e, nas páginas do Reader e do Sync, a arte de cada app) vêm da CDN da marca
+(`cdn.acerola.app`).
 
 ## Estrutura
 
