@@ -52,4 +52,6 @@ Antes de mexer, carregue a skill certa e siga-a:
 
 ## Desvios do padrão
 
-Nenhum.
+- **Logo da abertura local**: a `AcerolaSplash` desenha o logo parte por parte, e isso precisa do SVG
+  na página; por isso `src/lib/brand/acerola-logo-foreground.svg` é cópia exata do arquivo da marca
+  (o resto da marca continua vindo da CDN). Mudou o logo no acerola-brand, copie de novo.
