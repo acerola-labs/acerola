@@ -17,6 +17,10 @@ describe('GET /llms.txt', () => {
 		expect(body).toContain(`(${SITE}/en/llms.txt)`);
 	});
 
+	it('points at the brand files on the CDN', async () => {
+		expect(await textAt('/en/llms.txt')).toContain('https://cdn.acerola.app/brand/');
+	});
+
 	it('describes every app in its locale, with its page and links', async () => {
 		const body = await textAt('/en/llms.txt');
 
