@@ -7,6 +7,7 @@ import {
 	locales,
 	type Locale
 } from '#lib/paraglide/runtime.js';
+import { BRAND_CDN_URL } from '#lib/utils/brand.util.ts';
 import type { RequestHandler } from './$types';
 
 export const prerender = true;
@@ -31,6 +32,7 @@ export const GET: RequestHandler = ({ url }) => {
 		`> ${m['site.description']({}, { locale: shown })}`,
 		'',
 		`- GitHub: ${GITHUB_URL}`,
+		`- CDN: ${BRAND_CDN_URL}/ (logo, mascot, icons, banners)`,
 		'- MPL-2.0',
 		''
 	].join('\n');

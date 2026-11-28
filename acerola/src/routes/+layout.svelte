@@ -12,13 +12,29 @@
 
 	/** The same page in every locale, for hreflang; the path with no prefix follows the cookie. */
 	const path = $derived(deLocalizeHref(page.url.pathname));
+
+	/** Share image: an app with its own Play Store art shows it; the rest, the GitHub banner. */
+	const APP_ART: Record<string, string> = {
+		reader: '/apps/reader/feature-graphic-logo.png',
+		sync: '/apps/sync/feature-graphic-logo.png'
+	};
+	const shareImage = $derived(
+		brandUrl(
+			(APP_ART[page.params.app ?? ''] ?? '/banners/github-2560x1280.png') as `/${string}`
+		)
+	);
 </script>
 
 <svelte:head>
-	<!-- Brand files from the CDN: the fonts, and the foreground SVG as the only favicon. -->
+	<!-- Brand files from the CDN: the fonts, the foreground SVG as favicon and the PNGs for home
+	     screens and link previews. -->
 	<link rel="stylesheet" href={brandUrl('/css/fonts.css')} />
 	<link rel="icon" href={brandUrl('/logo/acerola-logo-foreground.svg')} type="image/svg+xml" />
+	<link rel="apple-touch-icon" href={brandUrl('/icons/logo/web/apple-touch-icon.png')} />
 	<meta name="description" content={m['site.description']()} />
+	<meta property="og:image" content={shareImage} />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:image" content={shareImage} />
 	{#each locales as locale (locale)}
 		<link
 			rel="alternate"
