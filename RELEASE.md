@@ -1,5 +1,10 @@
 # Versões
 
+## 0.4.0 · 28 nov 2026
+
+- **Abertura:** ao abrir o hub, a acerola se desenha no centro, as cores entram juntas e o conteúdo
+  aparece. Uma vez por carregamento; com movimento reduzido, a página abre direto.
+
 ## 0.3.0 · 28 nov 2026
 
 - **Tema em tempo real:** trocou para claro ou escuro em outra aba ou em outro site Acerola, o hub
