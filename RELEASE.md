@@ -1,5 +1,10 @@
 # Versões
 
+## 0.3.0 · 28 nov 2026
+
+- **Tema em tempo real:** trocou para claro ou escuro em outra aba ou em outro site Acerola, o hub
+  aberto troca na hora, sem recarregar.
+
 ## 0.2.2 · 28 nov 2026
 
 - **Deploy pelo webhook da Procedure:** o merge da release na `main` publica o site pelo Komodo; a
