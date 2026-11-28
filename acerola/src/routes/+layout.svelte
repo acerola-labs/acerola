@@ -13,10 +13,10 @@
 	/** The same page in every locale, for hreflang; the path with no prefix follows the cookie. */
 	const path = $derived(deLocalizeHref(page.url.pathname));
 
-	/** Share image: an app with its own Play Store art shows it; the rest, the GitHub banner. */
+	/** Share image: an app with its own (prints of the app) shows it; the rest, the GitHub banner. */
 	const APP_ART: Record<string, string> = {
-		reader: '/apps/reader/feature-graphic-logo.png',
-		sync: '/apps/sync/feature-graphic-logo.png'
+		reader: '/apps/reader/share-1200x630.png',
+		sync: '/apps/sync/share-1200x630.png'
 	};
 	const shareImage = $derived(
 		brandUrl(

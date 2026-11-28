@@ -13,12 +13,25 @@ const bodyAt = async (path: string) => {
 const locs = (body: string) => [...body.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
 
 describe('GET /sitemap.xml', () => {
-	it('is an index of one sitemap per locale', async () => {
+	it('is a plain urlset with every page in every locale', async () => {
 		const { type, body } = await bodyAt('/sitemap.xml');
+		const pages = ['', ...APP_IDS.map((app) => `${app}/`)];
 
-		expect(type).toBe('application/xml');
-		expect(body).toContain('<sitemapindex');
-		expect(locs(body)).toEqual([`${SITE}/pt-br/sitemap.xml`, `${SITE}/en/sitemap.xml`]);
+		expect(type).toBe('application/xml; charset=utf-8');
+		expect(body).toContain('<urlset');
+		expect(body).not.toContain('<sitemapindex');
+		expect(locs(body)).toEqual([
+			...pages.map((page) => `${SITE}/pt-br/${page}`),
+			...pages.map((page) => `${SITE}/en/${page}`)
+		]);
+	});
+
+	it('dates every page', async () => {
+		const { body } = await bodyAt('/sitemap.xml');
+
+		expect(body.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g)).toHaveLength(
+			(APP_IDS.length + 1) * 2
+		);
 	});
 
 	it('lists the home and every app under the locale prefix', async () => {
