@@ -1,6 +1,6 @@
 # Versões
 
-## 0.5.0 · 28 nov 2026
+## 0.5.1 · 28 nov 2026
 
 - **Link com cara de Acerola:** compartilhar o hub mostra o banner da marca, e a página do Reader e a
   do Sync mostram a imagem do app com os prints de verdade. Ícone de toque da marca no celular.
