@@ -242,5 +242,8 @@
 			"title": "Algo deu errado",
 			"text": "Não sabemos bem o que houve. Tente de novo; se continuar, volte ao início."
 		}
+	},
+	"splash": {
+		"label": "Carregando"
 	}
 }

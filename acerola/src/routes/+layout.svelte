@@ -1,5 +1,6 @@
 <script lang="ts">
 	import './layout.css';
+	import AcerolaSplash from '#lib/components/acerola-splash/acerola-splash.svelte';
 	import AcerolaTopbar from '#lib/components/acerola-topbar/acerola-topbar.svelte';
 	import { page } from '$app/state';
 	import { m } from '#lib/paraglide/messages.js';
@@ -32,6 +33,9 @@
 	<meta property="og:title" content={m['site.title']()} />
 	<meta property="og:description" content={m['site.description']()} />
 </svelte:head>
+
+<!-- Opening of the app: the acerola is drawn in the middle, then the content comes in. -->
+<AcerolaSplash ui={{ label: m['splash.label']() }} />
 
 <!-- The error screen stands alone: no topbar or footer, only the error and its actions. -->
 {#if !page.error}
