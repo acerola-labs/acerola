@@ -1,5 +1,13 @@
 # Versões
 
+## 0.5.0 · 28 nov 2026
+
+- **Link com cara de Acerola:** compartilhar o hub mostra o banner da marca, e a página do Reader e a
+  do Sync mostram a imagem do app com os prints de verdade. Ícone de toque da marca no celular.
+- **Sitemap que todo robô lê:** todas as páginas nos dois idiomas, com data de atualização e os
+  links entre os idiomas.
+- **Para IAs:** o `llms.txt` aponta para os arquivos da marca na CDN.
+
 ## 0.4.0 · 28 nov 2026
 
 - **Abertura:** ao abrir o hub, a acerola se desenha no centro, as cores entram juntas e o conteúdo
