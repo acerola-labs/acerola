@@ -1,5 +1,53 @@
-import { describe, expect, it } from 'vitest';
-import { cookieDomain, readCookie } from './preference.util.ts';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { cookieDomain, readCookie, watchCookie } from './preference.util.ts';
+
+describe('watchCookie', () => {
+	afterEach(() => vi.unstubAllGlobals());
+
+	function stubBrowser(cookie: string) {
+		const page = Object.assign(new EventTarget(), { cookie });
+		const cookieStore = new EventTarget();
+		vi.stubGlobal('document', page);
+		vi.stubGlobal('window', new EventTarget());
+		vi.stubGlobal('cookieStore', cookieStore);
+		return { page, cookieStore };
+	}
+
+	it('reports the new value when another site changes the cookie', () => {
+		const { page, cookieStore } = stubBrowser('acerola-theme=dark');
+		const onChange = vi.fn();
+		watchCookie('acerola-theme', onChange);
+
+		page.cookie = 'acerola-theme=light';
+		cookieStore.dispatchEvent(new Event('change'));
+
+		expect(onChange).toHaveBeenCalledExactlyOnceWith('light');
+	});
+
+	it('reads again when the tab comes back, and stays quiet when nothing changed', () => {
+		const { page } = stubBrowser('acerola-theme=dark');
+		const onChange = vi.fn();
+		watchCookie('acerola-theme', onChange);
+
+		page.dispatchEvent(new Event('visibilitychange'));
+		expect(onChange).not.toHaveBeenCalled();
+
+		page.cookie = 'acerola-theme=light';
+		page.dispatchEvent(new Event('visibilitychange'));
+		expect(onChange).toHaveBeenCalledExactlyOnceWith('light');
+	});
+
+	it('stops watching', () => {
+		const { page, cookieStore } = stubBrowser('acerola-theme=dark');
+		const onChange = vi.fn();
+		watchCookie('acerola-theme', onChange)();
+
+		page.cookie = 'acerola-theme=light';
+		cookieStore.dispatchEvent(new Event('change'));
+
+		expect(onChange).not.toHaveBeenCalled();
+	});
+});
 
 describe('readCookie', () => {
 	it('finds a cookie among others', () => {
