@@ -16,7 +16,8 @@
 	/** Share image: an app with its own (prints of the app) shows it; the rest, the GitHub banner. */
 	const APP_ART: Record<string, string> = {
 		reader: '/apps/reader/share-1200x630.png',
-		sync: '/apps/sync/share-1200x630.png'
+		sync: '/apps/sync/share-1200x630.png',
+		brand: '/apps/brand/share-2400x1260.png'
 	};
 	const shareImage = $derived(
 		brandUrl(
