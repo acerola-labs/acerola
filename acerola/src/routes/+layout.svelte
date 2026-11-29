@@ -13,16 +13,14 @@
 	/** The same page in every locale, for hreflang; the path with no prefix follows the cookie. */
 	const path = $derived(deLocalizeHref(page.url.pathname));
 
-	/** Share image: an app with its own (prints of the app) shows it; the rest, the GitHub banner. */
+	/** Share image: each app has its own; the rest, the hub's (1200x630, under 300 KB). */
 	const APP_ART: Record<string, string> = {
 		reader: '/apps/reader/share-1200x630.png',
 		sync: '/apps/sync/share-1200x630.png',
-		brand: '/apps/brand/share-2400x1260.png'
+		brand: '/apps/brand/share-1200x630.png'
 	};
 	const shareImage = $derived(
-		brandUrl(
-			(APP_ART[page.params.app ?? ''] ?? '/banners/github-2560x1280.png') as `/${string}`
-		)
+		brandUrl((APP_ART[page.params.app ?? ''] ?? '/apps/hub/share-1200x630.png') as `/${string}`)
 	);
 </script>
 
@@ -34,6 +32,8 @@
 	<link rel="apple-touch-icon" href={brandUrl('/icons/logo/web/apple-touch-icon.png')} />
 	<meta name="description" content={m['site.description']()} />
 	<meta property="og:image" content={shareImage} />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:image" content={shareImage} />
 	{#each locales as locale (locale)}
