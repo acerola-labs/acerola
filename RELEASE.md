@@ -1,5 +1,10 @@
 # Versões
 
+## 0.5.3 · 29 nov 2026
+
+- **Link que abre no WhatsApp:** a imagem de compartilhamento da página inicial e a da página do
+  Brand ficam em 1200×630 e leves, do jeito que as redes pedem.
+
 ## 0.5.2 · 29 nov 2026
 
 - **Link do Brand com imagem:** compartilhar a página do Brand mostra o print do brand book.
