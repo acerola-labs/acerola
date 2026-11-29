@@ -1,5 +1,9 @@
 # Versões
 
+## 0.5.2 · 29 nov 2026
+
+- **Link do Brand com imagem:** compartilhar a página do Brand mostra o print do brand book.
+
 ## 0.5.1 · 28 nov 2026
 
 - **Link com cara de Acerola:** compartilhar o hub mostra o banner da marca, e a página do Reader e a
