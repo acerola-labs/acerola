@@ -13,6 +13,9 @@ estão nas skills em `.claude/skills/` (`acerola-design`, `acerola-project`, `ac
 
 ## Fluxo
 
+- Todo trabalho acontece numa worktree: `git worktree add ../<repo>-<nome> -b feature/<nome> origin/develop`.
+  Nada é salvo na pasta principal do projeto.
+- Nada vai direto para a `main` ou a `develop`: nem commit, nem merge, nem push. Só pull request.
 - Branch `feature/<nome>` ou `bugfix/<nome>` a partir da `develop`. A `main` e a `develop` são travadas.
 - Commit `[tipo](local): Mensagem`, um local por commit. Locais em `acerola.config.json`
   (`site`, `repo`, `ci`, `docs`, `claude`, `deps`).
