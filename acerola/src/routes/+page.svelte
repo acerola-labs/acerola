@@ -85,7 +85,7 @@
 <AcerolaHero
 	data={{
 		word: 'Acerola',
-		mascot: brandUrl('/mascot/acerola-mascot.svg'),
+		mascot: brandUrl('/logos/mascot/default/svg/foreground.svg'),
 		tape,
 		next: 'apps',
 		scroll: m['hero.scroll']()

@@ -39,7 +39,7 @@ Antes de mexer, carregue a skill certa e siga-a:
 
 - O site mora em `acerola/` (SvelteKit estático, servido por Caddy no hetzner pelo Komodo,
   `.komodo/`).
-- **Marca pela CDN**: fontes, ícone e mascote vêm de `https://cdn.acerola.app/brand/…`
+- **Marca pela CDN**: fontes, ícone e mascote vêm de `https://cdn.acerola.app/…`
   (`lib/utils/brand.util.ts`). Só os tokens do Tailwind (`src/lib/theme/`) ficam no repositório,
   porque o Tailwind precisa deles no build: cópia exata de `tokens.css`, `theme.css` e
   `components.css` do acerola-brand.

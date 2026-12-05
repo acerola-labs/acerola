@@ -15,12 +15,14 @@
 
 	/** Share image: each app has its own; the rest, the hub's (1200x630, under 300 KB). */
 	const APP_ART: Record<string, string> = {
-		reader: '/apps/reader/share-1200x630.png',
-		sync: '/apps/sync/share-1200x630.png',
-		brand: '/apps/brand/share-1200x630.png'
+		reader: '/banners/reader/share/1200x630.png',
+		sync: '/banners/sync/share/1200x630.png',
+		brand: '/banners/brand/share/1200x630.png'
 	};
 	const shareImage = $derived(
-		brandUrl((APP_ART[page.params.app ?? ''] ?? '/apps/hub/share-1200x630.png') as `/${string}`)
+		brandUrl(
+			(APP_ART[page.params.app ?? ''] ?? '/banners/hub/share/1200x630.png') as `/${string}`
+		)
 	);
 </script>
 
@@ -28,8 +30,15 @@
 	<!-- Brand files from the CDN: the fonts, the foreground SVG as favicon and the PNGs for home
 	     screens and link previews. -->
 	<link rel="stylesheet" href={brandUrl('/css/fonts.css')} />
-	<link rel="icon" href={brandUrl('/logo/acerola-logo-foreground.svg')} type="image/svg+xml" />
-	<link rel="apple-touch-icon" href={brandUrl('/icons/logo/web/apple-touch-icon.png')} />
+	<link
+		rel="icon"
+		href={brandUrl('/logos/acerola/default/svg/foreground.svg')}
+		type="image/svg+xml"
+	/>
+	<link
+		rel="apple-touch-icon"
+		href={brandUrl('/icons/acerola/default/web/apple-touch-icon.png')}
+	/>
 	<meta name="description" content={m['site.description']()} />
 	<meta property="og:image" content={shareImage} />
 	<meta property="og:image:width" content="1200" />
@@ -67,7 +76,11 @@
 			class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-8 text-sm text-muted-foreground sm:px-6"
 		>
 			<span class="flex items-center gap-2">
-				<img src={brandUrl('/logo/acerola-logo-foreground.svg')} alt="" class="size-6" />
+				<img
+					src={brandUrl('/logos/acerola/default/svg/foreground.svg')}
+					alt=""
+					class="size-6"
+				/>
 				<span class="font-black tracking-tight text-foreground">Acerola</span>
 			</span>
 			<span>{m['site.footer']()}</span>

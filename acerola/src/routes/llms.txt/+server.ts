@@ -32,7 +32,7 @@ export const GET: RequestHandler = ({ url }) => {
 		`> ${m['site.description']({}, { locale: shown })}`,
 		'',
 		`- GitHub: ${GITHUB_URL}`,
-		`- CDN: ${BRAND_CDN_URL}/ (logo, mascot, icons, banners)`,
+		`- CDN: ${BRAND_CDN_URL}/ (logos, icons, banners, prints)`,
 		'- MPL-2.0',
 		''
 	].join('\n');
