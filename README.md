@@ -75,7 +75,6 @@ acerola/
 │       └── routes/           /, /[app], sitemap.xml, llms.txt, robots.txt
 ├── scripts/                  git/ · design/ · i18n/ · release/ (o padrão Acerola)
 ├── .claude/                  settings.json (hooks) · skills/acerola-{design,project,git}
-├── .komodo/                  deploy no hetzner pelo Komodo
 ├── .github/                  site-{tests,release}.yml · templates de issue e PR · CODEOWNERS · dependabot
 ├── acerola.config.json       commit.scopes, design e i18n
 └── CLAUDE.md · CONTRIBUTING.md · RELEASE.md · LICENSE · .gitmessage · .editorconfig · lefthook.yml
@@ -100,21 +99,23 @@ npm run dev                        # http://localhost:5173
 
 ## Publicação
 
-A `main` só recebe o merge da release (skill `acerola-git`), e é esse merge que publica. A tag
-`vX.Y.Z`, com a mensagem da versão, cria a release do GitHub. Push na `develop` nunca publica.
+A `main` só recebe o merge da release (skill `acerola-git`). A tag `vX.Y.Z`, com a mensagem da
+versão, é o que publica. Push na `develop` nunca publica.
 
-- **Site:** o push na `main` dispara o webhook da Procedure `hetzner_acerola` no Komodo
-  ([`.komodo/`](.komodo/)): Pull, Build da imagem `acerola/.config/docker/dockerfile` no próprio
-  hetzner e Deploy no Swarm. O `route.sh` publica o `acerola.caddy` (`acerola.app`, com `www`
-  redirecionando) no Caddy do servidor.
 - **Release** ([`site-release.yml`](.github/workflows/site-release.yml)), pela tag: lint, tipos,
-  design, i18n, testes, build e a release do GitHub com as notas do `RELEASE.md`.
+  design, i18n, testes, build, a release do GitHub com as notas do `RELEASE.md` e a imagem
+  `ghcr.io/acerola-labs/acerola:X.Y.Z` (amd64 e arm64), de `acerola/.config/docker/dockerfile`. O
+  deploy é do [`acerola-gitops`](https://github.com/acerola-labs/acerola-gitops) (Argo CD no k3s),
+  com `acerola.app` e o `www` redirecionando para ele.
 - **Testes** ([`site-tests.yml`](.github/workflows/site-tests.yml)): em todo PR e push na
   `develop` e na `main`.
 
-No GitHub, dois webhooks para o Komodo (JSON, `push`, segredo de webhook do Komodo): o da Sync
-`acerola`, que aplica o `.komodo/komodo.toml`, e o da Procedure `hetzner_acerola`. DNS:
-`acerola.app` (A) e `www` (CNAME) para o hetzner, "DNS only".
+A imagem serve o site na porta 3000, sem root e com o sistema de arquivos só leitura (só `/tmp`
+gravável). Local:
+
+```bash
+docker compose -f acerola/.config/docker/compose.yml up --build -d   # http://localhost:8080
+```
 
 ## Licença
 
