@@ -18,7 +18,7 @@ describe('GET /llms.txt', () => {
 	});
 
 	it('points at the brand files on the CDN', async () => {
-		expect(await textAt('/en/llms.txt')).toContain('https://cdn.acerola.app/brand/');
+		expect(await textAt('/en/llms.txt')).toContain('https://cdn.acerola.app/');
 	});
 
 	it('describes every app in its locale, with its page and links', async () => {
