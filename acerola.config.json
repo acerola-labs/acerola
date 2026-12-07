@@ -3,7 +3,7 @@
 	"description": "O hub da marca Acerola em acerola.app: a ideia, os apps, as docs e os downloads de cada um.",
 	"commit": {
 		"scopes": {
-			"site": "acerola/ (o hub em SvelteKit) e o deploy em .komodo/",
+			"site": "acerola/ (o hub em SvelteKit) e a imagem em acerola/.config/docker/",
 			"repo": "scripts/, lefthook.yml e os arquivos de configuração da raiz",
 			"ci": ".github/",
 			"docs": "docs/ e os .md da raiz",
