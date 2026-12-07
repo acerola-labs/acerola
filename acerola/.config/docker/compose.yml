@@ -1,4 +1,4 @@
-# The hub on http://localhost:8080, with the production image.
+# The hub on http://localhost:8080, with the production image. Local use only.
 #   docker compose -f acerola/.config/docker/compose.yml up --build -d
 services:
   acerola:
@@ -8,7 +8,10 @@ services:
       dockerfile: acerola/.config/docker/dockerfile
       args:
         SITE_URL: ${SITE_URL:-http://localhost:8080}
-    image: acerola:latest
+    image: acerola:local
+    read_only: true
+    tmpfs:
+      - /tmp
     ports:
-      - '8080:3000'
+      - '127.0.0.1:8080:3000'
     restart: unless-stopped

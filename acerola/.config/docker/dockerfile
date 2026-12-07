@@ -1,13 +1,12 @@
 # The hub (acerola/): static build with Node, served by Caddy (no Node in the final image).
-# Build context: the repository root (the root .dockerignore trims it), like every Acerola app.
-# In production the Komodo Build makes it on the hetzner server itself (.komodo/komodo.toml); locally:
+# Build context: the repository root, like every Acerola app, so the paths below stay the same
+# from any folder (the root .dockerignore trims it). In production the image is published to
+# ghcr.io/acerola-labs/acerola by .github/workflows/site-release.yml on every release tag; locally:
 #   docker compose -f acerola/.config/docker/compose.yml up --build
 
 # ---------- build ----------
-FROM node:22-alpine AS build
+FROM node:24.23.0-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54 AS build
 WORKDIR /repo/acerola
-# Node heap ceiling: the build runs on the same server as the apps and must not take its memory.
-ENV NODE_OPTIONS=--max-old-space-size=768
 
 # Dependencies first: the layer stays cached while the lockfile doesn't change.
 COPY acerola/package.json acerola/package-lock.json acerola/.npmrc ./
@@ -21,9 +20,14 @@ ENV SITE_URL=${SITE_URL}
 RUN npm run build
 
 # ---------- serve ----------
-FROM caddy:2-alpine
+FROM caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
 COPY acerola/.config/docker/caddyfile /etc/caddy/Caddyfile
 COPY --from=build /repo/acerola/build /srv
+# No root: the official image has no user of its own, so a fixed uid. Caddy's state (autosave,
+# certificates it never issues here) goes to /tmp, so the root filesystem can stay read-only
+# (an emptyDir in k8s, a tmpfs with docker run --read-only).
+ENV XDG_DATA_HOME=/tmp/caddy/data XDG_CONFIG_HOME=/tmp/caddy/config
+USER 1000:1000
 # Port 3000 inside the container, like every project.
 EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=3s CMD wget -qO- http://127.0.0.1:3000/ >/dev/null || exit 1

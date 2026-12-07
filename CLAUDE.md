@@ -49,8 +49,8 @@ Antes de mexer, carregue a skill certa e siga-a:
 
 ## Deste projeto
 
-- O site mora em `acerola/` (SvelteKit estático, servido por Caddy no hetzner pelo Komodo,
-  `.komodo/`).
+- O site mora em `acerola/` (SvelteKit estático, servido por Caddy na imagem
+  `acerola/.config/docker/`).
 - **Marca pela CDN**: fontes, ícone e mascote vêm de `https://cdn.acerola.app/brand/…`
   (`lib/utils/brand.util.ts`). Só os tokens do Tailwind (`src/lib/theme/`) ficam no repositório,
   porque o Tailwind precisa deles no build: cópia exata de `tokens.css`, `theme.css` e
@@ -59,8 +59,9 @@ Antes de mexer, carregue a skill certa e siga-a:
   `acerola-design` 11.1), com os arquivos do modelo (`reference/locale/`).
 - Os apps e seus links vivem em `lib/data/apps.ts`; o texto de cada um, nas mensagens. Docs e
   downloads seguem o que cada app já publica; sem link próprio, o GitHub.
-- O merge da release na `main` publica pelo Komodo (webhook da Procedure); a tag cria a release do
-  GitHub (`site-release.yml`). No GitHub, os dois webhooks do Komodo: Sync e Procedure.
+- A tag de release `vX.Y.Z` cria a release do GitHub e publica a imagem em
+  `ghcr.io/acerola-labs/acerola` (`site-release.yml`); o deploy é do repo `acerola-labs/acerola-gitops`
+  (Argo CD no k3s).
 
 ## Desvios do padrão
 
