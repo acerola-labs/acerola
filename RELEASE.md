@@ -1,5 +1,14 @@
 # Versões
 
+## 0.6.0 · 7 dez 2026
+
+- **Imagem no GHCR:** cada versão do hub sai como `ghcr.io/acerola-labs/acerola:X.Y.Z` (amd64 e arm64),
+  publicada pela tag de release. O site passa a rodar no k3s do hetzner pelo Argo CD
+  (`acerola-labs/acerola-gitops`), e o deploy pelo Komodo sai. O `www.acerola.app` redireciona para
+  `acerola.app` pela Cloudflare.
+- **Imagem mais segura e reproduzível:** bases fixadas por digest (Node 24 e Caddy 2.11.9), o Caddy roda sem
+  root e o sistema de arquivos fica só leitura.
+
 ## 0.5.3 · 29 nov 2026
 
 - **Link que abre no WhatsApp:** a imagem de compartilhamento da página inicial e a da página do
