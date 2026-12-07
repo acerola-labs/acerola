@@ -23,7 +23,7 @@
 		data={{
 			status: page.status,
 			kind,
-			mascot: fileUrl('/brand/mascot/acerola-mascot.svg'),
+			mascot: fileUrl('/logos/mascot/default/svg/foreground.svg'),
 			homeHref: localizeHref(resolve('/'))
 		}}
 		events={{ onRetry: () => location.reload(), onBack: () => history.back() }}

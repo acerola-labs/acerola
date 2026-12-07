@@ -65,9 +65,9 @@ export type App = {
 const GITHUB = 'https://github.com/acerola-labs';
 
 const LOGO = {
-	reader: brandUrl('/logo/acerola-logo-foreground.svg'),
-	sync: brandUrl('/logo/acerola-logo-sync.svg'),
-	brand: brandUrl('/logo/acerola-logo-foreground.svg')
+	reader: brandUrl('/logos/acerola/default/svg/foreground.svg'),
+	sync: brandUrl('/logos/acerola/default/svg/foreground.svg'),
+	brand: brandUrl('/logos/acerola/default/svg/foreground.svg')
 };
 
 const docs = (href: string, logo: string): AppLink => ({

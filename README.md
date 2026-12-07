@@ -1,7 +1,7 @@
 # Acerola
 
 <p align="center">
-  <img src="https://cdn.acerola.app/brand/banners/github-2560x1280.png" alt="Acerola: sua mídia, do seu jeito" width="85%">
+  <img src="https://cdn.acerola.app/banners/acerola/github/2560x1280.png" alt="Acerola: sua mídia, do seu jeito" width="85%">
 </p>
 
 O ponto de entrada de tudo que é Acerola: **[acerola.app](https://acerola.app)**.

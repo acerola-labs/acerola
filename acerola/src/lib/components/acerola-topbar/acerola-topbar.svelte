@@ -24,7 +24,11 @@
 <header class="sticky top-0 z-20 bg-background/85 backdrop-blur-md">
 	<div class="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 sm:px-6">
 		<a href={home} class="flex items-center gap-2.5" aria-label={m['nav.home']()}>
-			<img src={brandUrl('/logo/acerola-logo-foreground.svg')} alt="" class="size-9" />
+			<img
+				src={brandUrl('/logos/acerola/default/svg/foreground.svg')}
+				alt=""
+				class="size-9"
+			/>
 			<span class="text-xl font-black tracking-tight">Acerola</span>
 		</a>
 
