@@ -1,5 +1,5 @@
-# The hub's static site on port 3000 (project standard). HTTPS stays with the server's Caddy
-# in front of it.
+# The hub's static site on port 3000 (project standard). HTTPS stays with what sits in
+# front of it (the ingress in k3s).
 :3000 {
 	root * /srv
 	encode zstd gzip
