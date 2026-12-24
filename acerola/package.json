@@ -24,7 +24,7 @@
 		"@sveltejs/kit": "^3.5.3",
 		"@sveltejs/vite-plugin-svelte": "^7.3.3",
 		"@tailwindcss/vite": "^4.3.5",
-		"@types/node": "^26.6.12",
+		"@types/node": "^24",
 		"eslint": "^10.17.0",
 		"eslint-config-prettier": "^10.2.0",
 		"eslint-plugin-svelte": "^3.24.1",
@@ -48,7 +48,7 @@
 		"gsap": "^3.15.1"
 	},
 	"engines": {
-		"node": ">=26"
+		"node": ">=22.18"
 	},
 	"overrides": {
 		"@sveltejs/kit": "$@sveltejs/kit",
