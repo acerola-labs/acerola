@@ -5,7 +5,7 @@ estão nas skills em `.claude/skills/` (`acerola-design`, `acerola-project`, `ac
 
 ## Preparar a máquina
 
-1. Node 26 ou mais novo (os scripts do padrão são `.mjs`) e
+1. Node 22.18 ou mais novo (os scripts do padrão são `.mjs`) e
    [lefthook](https://github.com/evilmartians/lefthook) (`scoop install lefthook`,
    `winget install evilmartians.lefthook` ou `npm i -g lefthook`).
 2. Na raiz: `node scripts/git/setup-git.mjs`. Grava o Git-Flow, o template de commit e instala os hooks.
