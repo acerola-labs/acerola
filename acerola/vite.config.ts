@@ -4,6 +4,7 @@ import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
 import svg from '@poppanator/sveltekit-svg';
 import { APP_IDS } from './src/lib/data/app-ids.ts';
+import { links } from './links.config.ts';
 import { paraglide } from './paraglide.config.ts';
 
 const LOCALES = paraglide.urlPatterns[0].localized.map(([locale]) => locale);
@@ -12,7 +13,7 @@ const LOCALES = paraglide.urlPatterns[0].localized.map(([locale]) => locale);
 const siteUrl = (process.env.SITE_URL || 'https://acerola.app').replace(/\/+$/, '');
 
 export default defineConfig({
-	define: { __SITE_URL__: JSON.stringify(siteUrl) },
+	define: { __SITE_URL__: JSON.stringify(siteUrl), ...links },
 	plugins: [
 		tailwindcss(),
 		// Third-party logos (Android, Microsoft Store, GitHub) are .svg files in src/lib/assets,

@@ -126,7 +126,7 @@ export const APPS: App[] = [
 			},
 			{
 				id: 'store',
-				href: 'https://apps.microsoft.com/store/detail/9N9SL3P7F8GC?cid=DevShareMCLPCS',
+				href: __MICROSOFT_STORE_URL__,
 				logo: { component: MicrosoftStoreLogo },
 				title: m['app.links.store.title'],
 				text: m['app.links.store.text'],
