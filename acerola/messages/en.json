@@ -3,7 +3,11 @@
 	"site": {
 		"title": "Acerola",
 		"description": "A family of apps to look after your media library: read, watch and track what you consume, with the data on your machine or your own server.",
-		"footer": "Open source under MPL-2.0 · acerola-brand standard"
+		"footer": {
+			"note": "Open source under MPL-2.0 · acerola-brand standard",
+			"support": "Support: {email}",
+			"author": "Made by Vinícius GPL"
+		}
 	},
 	"nav": {
 		"home": "Acerola, home",
