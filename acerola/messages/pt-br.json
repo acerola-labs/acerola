@@ -3,7 +3,11 @@
 	"site": {
 		"title": "Acerola",
 		"description": "Uma família de apps para cuidar da sua biblioteca de mídia: ler, assistir e acompanhar o que você consome, com os dados na sua máquina ou no seu servidor.",
-		"footer": "Código aberto sob MPL-2.0 · padrão acerola-brand"
+		"footer": {
+			"note": "Código aberto sob MPL-2.0 · padrão acerola-brand",
+			"support": "Suporte: {email}",
+			"author": "Feito por Vinícius GPL"
+		}
 	},
 	"nav": {
 		"home": "Acerola, início",
