@@ -100,6 +100,9 @@ jobs:
       - name: Build and push
         env:
           ARCH: ${{ matrix.arch }}
+          MICROSOFT_STORE_URL: ${{ vars.MICROSOFT_STORE_URL }}
+          SUPPORT_EMAIL: ${{ vars.SUPPORT_EMAIL }}
+          PORTFOLIO_URL: ${{ vars.PORTFOLIO_URL }}
         run: |
           version="${GITHUB_REF_NAME#v}"
           # Layer cache in GHCR itself (tag buildcache-<arch>): the next release only rebuilds what
@@ -107,6 +110,9 @@ jobs:
           docker buildx create --use --driver docker-container >/dev/null
           docker buildx build --pull --push --provenance=false --sbom=false -f acerola/.config/docker/dockerfile \
             --build-arg "SITE_URL=https://acerola.app" \
+            --build-arg "MICROSOFT_STORE_URL=$MICROSOFT_STORE_URL" \
+            --build-arg "SUPPORT_EMAIL=$SUPPORT_EMAIL" \
+            --build-arg "PORTFOLIO_URL=$PORTFOLIO_URL" \
             --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" \
             --label "org.opencontainers.image.version=$version" \
             --label "org.opencontainers.image.revision=$GITHUB_SHA" \
