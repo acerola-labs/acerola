@@ -1,5 +1,12 @@
 # Versões
 
+## 0.7.0 · 25 dez 2026
+
+- **Botão da Microsoft Store:** volta a abrir a página do Acerola Reader; o endereço antigo tinha saído do ar.
+- **Rodapé com contato:** todos os sites Acerola mostram o e-mail de suporte (`support@acerola.app`) e quem fez.
+- **Links em variáveis:** loja, suporte e portfólio vêm das variáveis do repositório, sem mudar código.
+- **Dependências em dia.**
+
 ## 0.6.0 · 7 dez 2026
 
 - **Imagem no GHCR:** cada versão do hub sai como `ghcr.io/acerola-labs/acerola:X.Y.Z` (amd64 e arm64),
